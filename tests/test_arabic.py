@@ -801,3 +801,11 @@ def test_arabizi_holiday_and_wish_phrases(src, expected):
 ])
 def test_arabizi_holiday_phrase_boundaries(src, expected):
     assert arabizi_to_arabic(src) == expected
+
+def test_normalize_keeps_tashkeel_when_diacritics_disabled():
+    # diacritics=False keeps harakat, but tatweel is still removed and alef is still folded.
+    assert normalize("أَهْلاً ـــ", diacritics=False) == "اَهْلاً"
+    assert normalize("أَهْلاً", diacritics=False) == "اَهْلاً"
+    assert normalize("مُحَمَّدٌ", diacritics=False) == "مُحَمَّدٌ"
+    # The default still strips tashkeel and tatweel.
+    assert normalize("أَهْلاً ـــ") == "اهلا"

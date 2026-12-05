@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Added tests that `normalize(diacritics=False)` keeps tashkeel while still removing tatweel and folding alef (#313).
 - Added edge-case tests for `strip_diacritics()` and `squeeze_repeats()` covering empty input, non-Arabic text, `keep=1` and `keep=3`, a tatweel run and mixed scripts (#312).
 - Added a subprocess regression test that runs `examples/quickstart.py` from another directory (#158).
 - Added guards that every public `__all__` name exists and that `DIALECTS` keeps its documented order (#156).
